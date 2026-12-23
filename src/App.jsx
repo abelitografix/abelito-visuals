@@ -9,7 +9,7 @@ import Services from './components/Services.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Testimonials from './components/Testimonials.jsx';
-
+import ChristmasMode from './components/ChristmasMode.jsx';
 export default function App() {
   // When someone clicks "Start a similar project" or "Ask about this",
   // we remember the project type so the contact form can pre-select it.
@@ -23,6 +23,7 @@ export default function App() {
 
   return (
     <>
+      <ChristmasMode />
       <Nav />
       <main id="main" tabIndex={-1}>
         <Hero />

@@ -1,0 +1,182 @@
+.christmas-mode {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.christmas-banner {
+  position: relative;
+  min-height: 220px;
+  padding: 120px 35px 28px;
+  overflow: hidden;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(120deg, #101638, #17265a, #101638);
+  isolation: isolate;
+}
+
+/* Christmas lights */
+
+.christmas-garland {
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 2;
+}
+
+.christmas-garland::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #426044;
+  transform: rotate(-1deg);
+}
+
+.light {
+  position: relative;
+  z-index: 2;
+  width: 9px;
+  height: 13px;
+  border-radius: 50%;
+  animation: lightGlow 1.5s infinite alternate;
+}
+
+.light-0 { background: #ff4242; box-shadow: 0 0 12px #ff4242; }
+.light-1 { background: #54e68a; box-shadow: 0 0 12px #54e68a; }
+.light-2 { background: #ffda55; box-shadow: 0 0 12px #ffda55; }
+.light-3 { background: #55baff; box-shadow: 0 0 12px #55baff; }
+
+@keyframes lightGlow {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+/* Christmas message */
+
+.christmas-message {
+  position: relative;
+  z-index: 5;
+  max-width: 700px;
+}
+
+.christmas-message strong {
+  display: block;
+  font-size: clamp(18px, 3vw, 25px);
+  margin-bottom: 10px;
+}
+
+.christmas-message p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e1e8ff;
+  margin-bottom: 15px;
+}
+
+.christmas-message button {
+  padding: 9px 17px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 30px;
+  background: #ffffff;
+  color: #172044;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Flying Santa sleigh */
+
+.christmas-sleigh {
+  position: absolute;
+  top: 40px;
+  left: -180px;
+  z-index: 2;
+  white-space: nowrap;
+  font-size: 27px;
+  animation: sleighFlight 16s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sleighFlight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw + 400px));
+  }
+}
+
+/* Falling snow */
+
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.christmas-snow span {
+  position: absolute;
+  top: -20px;
+  left: var(--left);
+  color: white;
+  opacity: 0.7;
+  font-size: 12px;
+  animation: snowfall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translateY(-20px) rotate(0deg);
+  }
+  to {
+    transform: translateY(250px) rotate(360deg);
+  }
+}
+
+/* Pause all animations */
+
+.christmas-mode.is-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .christmas-banner {
+    min-height: 210px;
+    padding: 110px 20px 25px;
+  }
+
+  .christmas-message p {
+    font-size: 12px;
+    max-width: 95%;
+  }
+
+  .christmas-sleigh {
+  position: absolute;
+  top: 38px;
+  left: -180px;
+  z-index: 2;
+  white-space: nowrap;
+  font-size: 27px;
+  animation: sleighFlight 18s linear infinite;
+  pointer-events: none;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-mode * {
+    animation: none !important;
+  }
+}
